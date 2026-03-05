@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABC Logistics — Inventory Command Center</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav__brand">ABC Logistics</div>
+    <div class="nav__links">
+      <a class="nav__link nav__link--active" href="index.html">Dashboard</a>
+      <a class="nav__link" href="about.html">Developer Profile</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="header">
+      <h1>Inventory Command Center</h1>
+      <p>Track warehouse items and quantities. Data saves automatically in your browser.</p>
+    </header>
+
+    <section class="card">
+      <h2>Add Item</h2>
+
+      <form id="inventoryForm" class="form">
+        <div class="field">
+          <label for="itemName">Item Name</label>
+          <input id="itemName" name="itemName" type="text" placeholder="e.g., Packing Tape" required />
+        </div>
+
+        <div class="field">
+          <label for="quantity">Quantity</label>
+          <input id="quantity" name="quantity" type="number" min="0" step="1" placeholder="e.g., 25" required />
+        </div>
+
+        <button type="submit" class="btn">Add</button>
+
+        <p id="message" class="message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Current Inventory</h2>
+
+<button id="clearAllBtn" type="button" class="btn btn--danger">Clear All Items</button>
+<p id="clearMsg" class="message" aria-live="polite"></p>
+
+      <div class="tableWrap">
+        <table class="table" aria-label="Inventory table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th class="num">Quantity</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTableBody">
+            <!-- rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+<section class="card">
+  <div class="cardHeaderRow">
+    <h2>Inventory Visualization</h2>
+    <button id="toggleChartBtn" type="button" class="btn btn--secondary">
+      Switch to Pie Chart
+    </button>
+  </div>
+
+  <p class="muted">Visual summary of item quantities.</p>
+
+  <div class="chartWrap">
+    <canvas id="inventoryChart" aria-label="Inventory chart" role="img"></canvas>
+  </div>
+</section>
+  </main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>	
+<script src="script.js"></script>
+</body>
+</html>
